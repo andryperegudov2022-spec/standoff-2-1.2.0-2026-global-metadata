@@ -13,3 +13,10 @@ targets:
         INFOPLIST_FILE: Source/Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: com.standoff.esp
         CODE_SIGNING_ALLOWED: NO
+schemes:
+  ESPCheat:
+    build:
+      targets:
+        ESPCheat: all
+    run:
+      config: Release
