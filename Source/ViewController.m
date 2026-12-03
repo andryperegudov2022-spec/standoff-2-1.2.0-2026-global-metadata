@@ -1,10 +1,11 @@
 #import "ViewController.h"
 #import <QuartzCore/QuartzCore.h>
+#import <mach/mach.h>
 
 typedef struct { float x, y, z; } Vector3;
 typedef struct { float m[4][4]; } Matrix4x4;
 
-#define OFFSET_CAMERA_MAIN 0x0000000 // Сюда потом впишем оффсеты
+#define OFFSET_CAMERA_MAIN 0x0000000
 #define OFFSET_CAMERA_VIEW 0x120
 #define OFFSET_TRANSFORM_POS 0x38
 
@@ -19,7 +20,6 @@ typedef struct { float m[4][4]; } Matrix4x4;
     [super viewDidLoad];
     self.view.backgroundColor = [UIColor clearColor];
     
-    // Создаем слой для рисования
     self.espLayer = [CAShapeLayer layer];
     self.espLayer.frame = self.view.bounds;
     self.espLayer.strokeColor = [UIColor redColor].CGColor;
@@ -27,14 +27,12 @@ typedef struct { float m[4][4]; } Matrix4x4;
     self.espLayer.lineWidth = 2.0;
     [self.view.layer addSublayer:self.espLayer];
     
-    // Ждем 3 секунды и запускаем
     dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
         [self startCheat];
     });
 }
 
 - (void)startCheat {
-    // В будущем здесь будет поиск PID игры, сейчас просто включаем цикл
     _isRunning = YES;
     [self runESPLoop];
 }
@@ -52,7 +50,6 @@ typedef struct { float m[4][4]; } Matrix4x4;
         @autoreleasepool {
             UIBezierPath *path = [UIBezierPath bezierPath];
             
-            // Тестовая отрисовка (Крестик в центре экрана)
             CGFloat w = self.view.bounds.size.width;
             CGFloat h = self.view.bounds.size.height;
             
@@ -65,7 +62,7 @@ typedef struct { float m[4][4]; } Matrix4x4;
                 self.espLayer.path = path.CGPath;
             });
             
-            [NSThread sleepForTimeInterval:0.016]; // ~60 FPS
+            [NSThread sleepForTimeInterval:0.016];
         }
     }
 }
