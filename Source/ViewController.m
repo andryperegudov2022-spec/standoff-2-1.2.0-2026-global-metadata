@@ -1,6 +1,7 @@
 #import "ViewController.h"
 #import <QuartzCore/QuartzCore.h>
 #import <mach/mach.h>
+#import <mach/mach_vm.h>
 
 typedef struct { float x, y, z; } Vector3;
 typedef struct { float m[4][4]; } Matrix4x4;
@@ -38,8 +39,10 @@ typedef struct { float m[4][4]; } Matrix4x4;
 }
 
 - (uintptr_t)readPtr:(uintptr_t)addr {
-    uintptr_t val = 0; vm_size_t size = sizeof(val);
+    uintptr_t val = 0; 
+    mach_vm_size_t size = sizeof(val);
     if (_gameTask != 0) {
+        // Используем правильную функцию с правильными типами для Xcode 26
         mach_vm_read_overwrite(_gameTask, addr, size, (mach_vm_address_t)&val, &size);
     }
     return val;
