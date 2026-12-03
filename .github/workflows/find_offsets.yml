@@ -1,0 +1,42 @@
+name: Parse Dump for Offsets
+
+on:
+  workflow_dispatch:
+
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Extract needed classes
+        run: |
+          python3 -c "
+          import os
+          if not os.path.exists('dump.cs'):
+              print('ERROR: dump.cs not found in repository root!')
+              exit(1)
+              
+          keywords = [': iar', 'List<CharacterBindings>', 'List<iar>', 'class GameCamera', 'class CameraController', 'class Match', 'class GameSession', 'class Player']
+          with open('dump.cs', 'r', encoding='utf-8') as f:
+              lines = f.readlines()
+              
+          output = []
+          for i, line in enumerate(lines):
+              if any(k in line for k in keywords):
+                  output.append(f'--- FOUND AT LINE {i} ---\n')
+                  for j in range(max(0, i-5), min(len(lines), i+45)):
+                      output.append(lines[j])
+                  output.append('\n')
+                  
+          with open('parsed_classes.txt', 'w', encoding='utf-8') as f:
+              f.writelines(output)
+          print('Done! Found matches.')
+          "
+
+      - name: Upload Parsed Classes
+        uses: actions/upload-artifact@v4
+        with:
+          name: parsed-classes
+          path: parsed_classes.txt
